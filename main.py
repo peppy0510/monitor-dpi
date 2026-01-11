@@ -12,6 +12,7 @@ from operator import itemgetter
 
 COMMON_MONITORS = [
     ((7680, 2160), (57,)),
+    ((6144, 2560), (52,)),
     ((5120, 2880), (27,)),
     ((5120, 2160), (45, 40, 34)),
     ((5120, 1440), (49,)),
@@ -80,12 +81,12 @@ class Monitor:
         if delta_limit:
             compared = [v for v in compared if v[1] <= delta_limit]
 
-        # if compared:
-        for v, delta, sign in compared:
-            print(f'{v} DELTA: {delta:08.06f} mm (`{sign}`) |')
-            # print('{} DELTA: {:06.03f}dpi |'.format(v, delta))
-        # print('-' * 68)
-        print()
+        if compared:
+            for v, delta, sign in compared:
+                print(f'{v} DELTA: {delta:08.06f} mm (`{sign}`) |')
+                # print('{} DELTA: {:06.03f}dpi |'.format(v, delta))
+            # print('-' * 68)
+            print()
         return compared
 
 
@@ -136,4 +137,5 @@ if __name__ == '__main__':
     monitors.compare(42.51, (3840, 2160), limit=limit, delta_limit=delta_limit)
     monitors.compare(43, (3840, 2160), limit=limit, delta_limit=delta_limit)
     monitors.compare(49, (5120, 1440), limit=limit, delta_limit=delta_limit)
+    monitors.compare(52, (6144, 2560), limit=limit, delta_limit=delta_limit)
     monitors.compare(57, (7680, 2160), limit=limit, delta_limit=delta_limit)
